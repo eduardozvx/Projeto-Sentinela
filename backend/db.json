@@ -1,0 +1,31 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [],
+  "triagens": [],
+  "consultas": [
+    {
+      "id": 1779201277018,
+      "paciente": "ste",
+      "diagnostico": "burrice",
+      "medicacao": "ajkakjhakja",
+      "obs": "asadkkaka",
+      "createdAt": "2026-05-19T14:34:37.018Z"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Painel Médico</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAINEL -->
+    <div class="formulario">
+
+        <h2>👨‍⚕️ Painel Médico</h2>
+
+        <div id="triagens" class="painel"></div>
+
+    </div>
+
+
+    <!-- CONSULTA -->
+    <div class="formulario">
+
+        <h3>Consulta Médica</h3>
+
+        <input
+            id="paciente"
+            placeholder="Paciente"
+        >
+
+        <input
+            id="diagnostico"
+            placeholder="Diagnóstico"
+        >
+
+        <input
+            id="medicacoes"
+            placeholder="Medicações"
+        >
+
+        <textarea
+            id="obs"
+            placeholder="Observações"
+        ></textarea>
+
+        <div class="botoes">
+
+            <button onclick="salvarConsulta()">
+                Salvar Consulta
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONSULTAS -->
+    <div class="formulario">
+
+        <h3>📋 Consultas Salvas</h3>
+
+        <div id="consultas" class="painel"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const triagensDiv =
+document.getElementById("triagens");
+
+const consultasDiv =
+document.getElementById("consultas");
+
+const pacienteInput =
+document.getElementById("paciente");
+
+const diagnosticoInput =
+document.getElementById("diagnostico");
+
+const medicacoesInput =
+document.getElementById("medicacoes");
+
+const obsInput =
+document.getElementById("obs");
+
+
+// ==========================
+// TRIAGENS
+// ==========================
+async function carregarTriagens() {
+
+    const resposta =
+    await fetch("/triagens");
+
+    const data =
+    await resposta.json();
+
+    triagensDiv.innerHTML = "";
+
+    data.forEach(t => {
+
+        const alerta =
+        t.risco === "vermelho"
+        ?
+        `
+        <div class="alert-box">
+            🚨 PACIENTE CRÍTICO
+        </div>
+        `
+        : "";
+
+        triagensDiv.innerHTML += `
+
+        <div class="card">
+
+            <h3>${t.nome}</h3>
+
+            <p>
+                <b>Sintomas:</b>
+                ${t.sintomas}
+            </p>
+
+            <p>
+                <b>Temperatura:</b>
+                ${t.temperatura}°C
+            </p>
+
+            <p>
+                <b>Frequência:</b>
+                ${t.frequenciaCardiaca}
+            </p>
+
+            <p>
+                <b>Dor:</b>
+                ${t.dor}
+            </p>
+
+            <p>
+                <b>Alergia:</b>
+                ${t.alergia || "Nenhuma"}
+            </p>
+
+            <div class="badge ${t.risco}">
+                ${t.risco.toUpperCase()}
+            </div>
+
+            ${alerta}
+
+            <button onclick="selecionarPaciente(
+                '${t.nome}',
+                '${t.alergia || ""}'
+            )">
+
+                Atender
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+// ==========================
+// SELECIONAR PACIENTE
+// ==========================
+function selecionarPaciente(
+    nome,
+    alergia
+) {
+
+    pacienteInput.value = nome;
+
+    if (
+        alergia &&
+        alergia !== "Nenhuma"
+    ) {
+
+        alert(
+            "⚠️ Alergia: " + alergia
+        );
+
+    }
+
+}
+
+
+// ==========================
+// SALVAR CONSULTA
+// ==========================
+async function salvarConsulta() {
+
+    const consulta = {
+
+        paciente:
+        pacienteInput.value,
+
+        diagnostico:
+        diagnosticoInput.value,
+
+        medicacao:
+        medicacoesInput.value,
+
+        obs:
+        obsInput.value
+
+    };
+
+    await fetch("/consulta", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type":
+            "application/json"
+        },
+
+        body: JSON.stringify(
+            consulta
+        )
+
+    });
+
+    alert("✅ Consulta salva!");
+
+    limparFormulario();
+
+    carregarConsultas();
+
+}
+
+
+// ==========================
+// CONSULTAS
+// ==========================
+async function carregarConsultas() {
+
+    const resposta =
+    await fetch("/consultas");
+
+    const consultas =
+    await resposta.json();
+
+    consultasDiv.innerHTML = "";
+
+    consultas.forEach(c => {
+
+        consultasDiv.innerHTML += `
+
+        <div class="card">
+
+            <h3>${c.paciente}</h3>
+
+            <p>
+                <b>Diagnóstico:</b>
+                ${c.diagnostico}
+            </p>
+
+            <p>
+                <b>Medicação:</b>
+                ${c.medicacao}
+            </p>
+
+            <p>
+                <b>Observações:</b>
+                ${c.obs}
+            </p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+// ==========================
+// LIMPAR
+// ==========================
+function limparFormulario() {
+
+    diagnosticoInput.value = "";
+
+    medicacoesInput.value = "";
+
+    obsInput.value = "";
+
+}
+
+
+// ==========================
+// INICIAR
+// ==========================
+carregarTriagens();
+
+carregarConsultas();
+
+</script>
+
+</body>
+</html>

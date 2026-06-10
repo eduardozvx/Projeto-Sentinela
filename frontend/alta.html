@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Alta</title>
+  <link rel="stylesheet" href="/css/alta.css">
+</head>
+<body>
+
+  <h1>Formulário de Alta do Paciente</h1>
+
+  <form>
+
+    <label>Nome do Paciente</label>
+    <input type="text" name="nome">
+
+    <br><br>
+
+    <label>CPF</label>
+    <input type="text" name="cpf">
+
+    <br><br>
+
+    <label>Diagnóstico</label>
+    <br>
+    <textarea name="diagnostico"></textarea>
+
+    <br><br>
+
+    <label>Medicação Receitada</label>
+    <br>
+    <textarea name="medicacao"></textarea>
+
+    <br><br>
+
+    <label>Orientações Médicas</label>
+    <br>
+    <textarea name="orientacoes"></textarea>
+
+    <br><br>
+
+    <label>Status da Alta</label>
+    <select name="status">
+      <option>Alta</option>
+      <option>Internação</option>
+      <option>Observação</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Finalizar Alta</button>
+
+  </form>
+</body>
+</html>

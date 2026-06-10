@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Triagem</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🩺 Triagem</h2>
+
+    <div class="form">
+
+        <input id="nome" placeholder="Nome">
+
+        <input id="sintomas" placeholder="Sintomas">
+
+        <input
+            id="temperatura"
+            type="number"
+            placeholder="Temperatura"
+        >
+
+        <input
+            id="frequencia"
+            type="number"
+            placeholder="Frequência Cardíaca"
+        >
+
+        <input
+            id="dor"
+            type="number"
+            placeholder="Dor (0 a 10)"
+        >
+
+        <select id="faltaAr">
+
+            <option value="false">
+                Sem falta de ar
+            </option>
+
+            <option value="true">
+                Com falta de ar
+            </option>
+
+        </select>
+
+        <select id="desmaio">
+
+            <option value="false">
+                Sem desmaio
+            </option>
+
+            <option value="true">
+                Desmaiou
+            </option>
+
+        </select>
+
+        <select id="risco">
+
+            <option value="verde">
+                🟢 Verde
+            </option>
+
+            <option value="amarelo">
+                🟡 Amarelo
+            </option>
+
+            <option value="laranja">
+                🟠 Laranja
+            </option>
+
+            <option value="vermelho">
+                🔴 Vermelho
+            </option>
+
+        </select>
+
+        <input
+            id="alergia"
+            placeholder="Alergias"
+        >
+
+        <button id="btnSalvar">
+            Salvar Triagem
+        </button>
+
+    </div>
+
+    <div id="status"></div>
+
+</div>
+
+<script>
+
+// ======================
+// ELEMENTOS
+// ======================
+const el = {
+
+    nome: document.getElementById("nome"),
+
+    sintomas: document.getElementById("sintomas"),
+
+    temperatura: document.getElementById("temperatura"),
+
+    frequencia: document.getElementById("frequencia"),
+
+    dor: document.getElementById("dor"),
+
+    faltaAr: document.getElementById("faltaAr"),
+
+    desmaio: document.getElementById("desmaio"),
+
+    risco: document.getElementById("risco"),
+
+    alergia: document.getElementById("alergia"),
+
+    btn: document.getElementById("btnSalvar"),
+
+    status: document.getElementById("status")
+
+};
+
+
+// ======================
+// STATUS
+// ======================
+function setStatus(msg, tipo = "info") {
+
+    el.status.innerHTML = msg;
+
+    el.status.className = tipo;
+
+}
+
+
+// ======================
+// SALVAR TRIAGEM
+// ======================
+async function salvarTriagem() {
+
+    const dados = {
+
+        nome: el.nome.value,
+
+        sintomas: el.sintomas.value,
+
+        temperatura: Number(el.temperatura.value),
+
+        frequenciaCardiaca: Number(
+            el.frequencia.value
+        ),
+
+        dor: Number(el.dor.value),
+
+        faltaDeAr:
+            el.faltaAr.value === "true",
+
+        desmaio:
+            el.desmaio.value === "true",
+
+        risco: el.risco.value,
+
+        alergia: el.alergia.value
+
+    };
+
+    try {
+
+        el.btn.disabled = true;
+
+        el.btn.innerText = "Salvando...";
+
+        setStatus(
+            "Enviando triagem...",
+            "info"
+        );
+
+        const res = await fetch("/triagem", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify(dados)
+
+        });
+
+        if (!res.ok) {
+
+            throw new Error(
+                "Erro ao salvar"
+            );
+
+        }
+
+        setStatus(
+            "✅ Triagem salva!",
+            "success"
+        );
+
+        setTimeout(() => {
+
+            window.location.href =
+            "/medico.html";
+
+        }, 1000);
+
+    } catch (err) {
+
+        console.error(err);
+
+        setStatus(
+            "❌ Erro ao salvar triagem",
+            "error"
+        );
+
+    } finally {
+
+        el.btn.disabled = false;
+
+        el.btn.innerText =
+        "Salvar Triagem";
+
+    }
+
+}
+
+
+// ======================
+// EVENTO
+// ======================
+el.btn.addEventListener(
+    "click",
+    salvarTriagem
+);
+
+</script>
+
+</body>
+</html>

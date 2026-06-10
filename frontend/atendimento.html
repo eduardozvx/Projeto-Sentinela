@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🧾 Atendimento</h2>
+
+    <input id="nome" placeholder="Nome do paciente">
+
+    <input id="cpf" placeholder="CPF">
+
+    <select id="tipo">
+        <option>Convênio</option>
+        <option>Particular</option>
+    </select>
+
+    <input type="file" id="foto">
+
+    <button onclick="cadastrar()">
+        Cadastrar Paciente
+    </button>
+
+</div>
+
+<script>
+
+function cadastrar(){
+
+    fetch("http://localhost:3000/atendimento", {
+
+        method: "POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body: JSON.stringify({
+
+            nome: nome.value,
+            cpf: cpf.value,
+            tipo: tipo.value
+
+        })
+
+    })
+
+    .then(r => r.json())
+
+    .then(data => {
+
+        sessionStorage.setItem("pacienteCpf", data.cpf);
+        sessionStorage.setItem("pacienteId", data.id);
+
+        alert("Paciente enviado para triagem");
+
+        location.href = "triagem.html";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
